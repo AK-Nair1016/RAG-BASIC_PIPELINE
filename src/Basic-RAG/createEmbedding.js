@@ -1,6 +1,6 @@
 import {GoogleGenAI} from "@google/genai"
 import "dotenv/config";
-import { VECTOR_DIMENSION } from "./config.js";
+import { EMBEDDING_MODEL_NAME, VECTOR_DIMENSION } from "./config.js";
 
 const ai=new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY,
@@ -16,7 +16,7 @@ export async function createEmbeddings(chunk, isQuery = false){
     const contents= chunk.map((c)=> (typeof c=== "string"? c: c.text));
 
     const Response = await ai.models.embedContent({
-        model:"gemini-embedding-001",
+        model: EMBEDDING_MODEL_NAME,
         contents,
         config: {
             taskType: isQuery ? "RETRIEVAL_QUERY": "RETRIEVAL_DOCUMENT",
